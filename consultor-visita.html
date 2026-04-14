@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Visita em campo — Consultor</title>
+  <link rel="stylesheet" href="portal-upload.css" />
+  <style>
+    .cv-top { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .cv-section { margin: 20px 0; }
+    .cv-section h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    .cv-muted { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
+    .cv-kv { display: grid; gap: 6px; font-size: 14px; margin-bottom: 12px; }
+    .cv-kv span:first-child { color: var(--muted); font-size: 12px; }
+    .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .cv-linkbox { word-break: break-all; font-size: 12px; padding: 10px; background: rgba(0,0,0,.2); border-radius: 8px; margin: 8px 0; }
+    .cv-iframe-wrap { margin-top: 10px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); min-height: 420px; }
+    .cv-iframe-wrap iframe { width: 100%; min-height: 480px; border: 0; display: block; }
+    .btn-ghost-sm { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="portal-wrap">
+    <div class="portal-card">
+      <div class="portal-kicker">SGB Serralheria · Consultor</div>
+      <h1>Visita em campo</h1>
+      <p class="portal-sub">Um único link: dados do chamado, cadastro do cliente e portão, anexos e assinatura do contrato (quando houver).</p>
+
+      <div id="cvErro" class="status-box" style="display:none"></div>
+      <div id="cvMain" style="display:none">
+        <div class="cv-top">
+          <div class="cv-section">
+            <h2>Chamado</h2>
+            <div id="cvChamado" class="cv-kv"></div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2>Cliente e portão</h2>
+          <p class="cv-muted">Preencha com o cliente ao lado. Os dados ficam no cadastro vinculado a este chamado.</p>
+          <form id="cvFormCliente" class="grid-upload" style="display:grid;grid-template-columns:1fr;gap:10px;">
+            <div><label class="label" for="cvNome">Nome *</label><input class="field" id="cvNome" required /></div>
+            <div><label class="label" for="cvDoc">CPF / CNPJ</label><input class="field" id="cvDoc" /></div>
+            <div><label class="label" for="cvTel">Telefone</label><input class="field" id="cvTel" /></div>
+            <div><label class="label" for="cvEmail">E-mail</label><input class="field" id="cvEmail" type="email" /></div>
+            <div><label class="label" for="cvEnd">Endereço</label><input class="field" id="cvEnd" /></div>
+            <div><label class="label" for="cvGate">Tipo de portão</label><select class="field" id="cvGate"><option value="">Selecione</option></select></div>
+            <div><label class="label" for="cvMotor">Motorização</label><select class="field" id="cvMotor"><option value="">Selecione</option></select></div>
+            <div><label class="label" for="cvLarg">Largura (cm)</label><input class="field" id="cvLarg" type="number" min="0" step="1" /></div>
+            <div><label class="label" for="cvAlt">Altura (cm)</label><input class="field" id="cvAlt" type="number" min="0" step="1" /></div>
+            <button type="submit" class="btn-primary big" id="cvBtnSalvar">Salvar cliente e portão</button>
+          </form>
+          <div id="cvSaveMsg" class="status-box" style="display:none;margin-top:10px"></div>
+        </div>
+
+        <div class="cv-section">
+          <h2>Fotos e vídeo do portão</h2>
+          <p class="cv-muted">Use a área abaixo (mesmo fluxo do portal de anexos). Envie até 5 fotos e 1 vídeo.</p>
+          <div id="cvUploadFrameHost"></div>
+        </div>
+
+        <div class="cv-section" id="cvContratoBlock" style="display:none">
+          <h2>Assinatura do contrato</h2>
+          <p class="cv-muted">Envie o link abaixo ao <strong>cliente</strong> (WhatsApp, SMS ou e-mail). Ele abre só a página de assinatura, sem acesso ao restante do sistema.</p>
+          <div class="cv-linkbox" id="cvLinkAssinatura"></div>
+          <div class="cv-actions">
+            <button type="button" class="btn-primary" id="cvCopiarAssinatura">Copiar link de assinatura</button>
+            <a class="btn-ghost-sm" id="cvAbrirAssinatura" href="#" target="_blank" rel="noopener">Abrir assinatura</a>
+          </div>
+        </div>
+
+        <div class="cv-section" id="cvSemContrato" style="display:none">
+          <h2>Contrato</h2>
+          <p class="cv-muted">Ainda não há contrato pendente de assinatura para este chamado. O administrativo pode criar o contrato no sistema (Chamados → Criar contrato); em seguida este mesmo link passará a exibir o link de assinatura aqui.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="consultor-visita.js"></script>
+</body>
+</html>
